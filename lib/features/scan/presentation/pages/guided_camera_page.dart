@@ -7,17 +7,17 @@ import '../../../../core/theme/app_colors.dart';
 import '../widgets/guide_overlay.dart';
 import '../widgets/scan_widgets.dart';
 
-/// Halaman kamera berpanduan untuk skrining.
+/// Halaman kamera berpandu untuk skrining.
 ///
-/// Pemakaian (tim UI):
+/// Cara pakai:
 /// ```dart
 /// final bytes = await Navigator.of(context).push<Uint8List>(
 ///   MaterialPageRoute(builder: (_) => const GuidedCameraPage(isEye: true)));
 /// if (bytes != null) bloc.add(EyePhotoCaptured(bytes));
 /// ```
-/// Mengembalikan foto UTUH (jangan dipotong/dikompres), atau null bila batal.
-/// Panduan digambar dari GuideGeometry = area yang dipotong sistem. Tampilan boleh
-/// diberi gaya, tapi preview harus utuh (AspectRatio, tanpa BoxFit.cover/zoom).
+/// Mengembalikan foto utuh (jangan dipotong atau dikompres), atau null kalau dibatalkan.
+/// Panduan digambar dari GuideGeometry, yaitu area yang nanti dipotong sistem. Tampilan boleh
+/// diberi gaya, tapi preview harus tetap utuh (AspectRatio, tanpa BoxFit.cover atau zoom).
 class GuidedCameraPage extends StatefulWidget {
   const GuidedCameraPage({
     super.key,
@@ -169,9 +169,9 @@ class _GuidedCameraPageState extends State<GuidedCameraPage>
     if (c == null || !c.value.isInitialized || _busy) return;
     setState(() => _busy = true);
     try {
-      // Fokus ulang ke tengah panduan tepat sebelum jepret, lalu beri waktu
-      // autofocus mengunci. Blur konjungtiva paling sering karena jepret
-      // sebelum fokus selesai.
+      // Fokus ulang ke tengah panduan sebelum jepret, lalu tunggu sebentar
+      // sampai autofocus terkunci. Foto konjungtiva paling sering buram
+      // karena dijepret sebelum fokusnya selesai.
       await _focusCenter(c);
       await Future.delayed(const Duration(milliseconds: 600));
       final f = await c.takePicture();
@@ -203,7 +203,7 @@ class _GuidedCameraPageState extends State<GuidedCameraPage>
     } else if (!ready) {
       preview = const CircularProgressIndicator(color: AppColors.white);
     } else {
-      // JANGAN diubah: preview utuh + overlay dari GuideGeometry.
+      // Jangan diubah: preview harus utuh dan overlay mengikuti GuideGeometry.
       // ClipRRect hanya membulatkan sudut, tidak crop/zoom.
       preview = GestureDetector(
         onTap: () => _focusCenter(c),

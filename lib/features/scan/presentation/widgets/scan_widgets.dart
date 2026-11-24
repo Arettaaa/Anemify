@@ -98,7 +98,7 @@ class _ScanPageScaffoldState extends State<ScanPageScaffold> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              // logo selalu tampil, tombol back opsional
+                              // logo selalu tampil, tombol kembali opsional
                               ScanHeader(showBack: widget.showBack),
                               const SizedBox(height: 24),
                               ...widget.children,

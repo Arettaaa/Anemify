@@ -26,7 +26,6 @@ class AppBottomNav extends StatelessWidget {
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          // bar putih
           Positioned(
             left: 0,
             right: 0,
@@ -49,7 +48,6 @@ class AppBottomNav extends StatelessWidget {
               ),
             ),
           ),
-          // tombol Scan melayang
           Positioned(
             top: 0,
             left: 0,

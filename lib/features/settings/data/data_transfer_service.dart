@@ -28,7 +28,7 @@ class ImportSummary {
   });
 }
 
-/// Ekspor & impor data lokal (SEMUA profil, bukan hanya yang aktif).
+/// Ekspor dan impor data lokal (semua profil, bukan hanya yang aktif).
 ///
 /// Format cadangan .json (version 1):
 /// {
@@ -38,7 +38,7 @@ class ImportSummary {
 ///                  palmScore, eyeScore, usesFusion, warnings}],
 ///   "ttdLogs":   {profileId: {"YYYY-MM-DD": epochMillis}}
 /// }
-/// Pengaturan pengingat TTD sengaja TIDAK ikut: itu preferensi perangkat,
+/// Pengaturan pengingat TTD sengaja tidak ikut diekspor: itu preferensi perangkat,
 /// bukan data kesehatan, dan diatur ulang di perangkat baru.
 class DataTransferService {
   final ProfileRepository _profiles;
@@ -47,7 +47,6 @@ class DataTransferService {
 
   DataTransferService(this._profiles, this._historyDs, this._ttd);
 
-  // ---------- EKSPOR ----------
 
   Future<bool> hasAnyData() async {
     for (final p in await _profiles.getAll()) {
@@ -112,7 +111,6 @@ class DataTransferService {
     return file;
   }
 
-  // ---------- IMPOR ----------
 
   Future<ImportSummary> importFromJson(String raw) async {
     final Map<String, dynamic> j;
@@ -129,7 +127,7 @@ class DataTransferService {
           'Versi cadangan (${j['version']}) tidak dikenali aplikasi ini.');
     }
 
-    // 1. Profil: tambah yang belum ada (dicocokkan lewat id).
+    // Profil: tambahkan yang belum ada (dicocokkan lewat id).
     final existing = await _profiles.getAll();
     final knownIds = {for (final p in existing) p.id};
     var profilesAdded = 0;
@@ -149,7 +147,7 @@ class DataTransferService {
       profilesAdded++;
     }
 
-    // 2. Riwayat: dedup per (profil, waktu, skor) supaya impor ulang aman.
+    // Riwayat: yang sudah ada dilewati (dicek lewat profil, waktu, dan skor) supaya impor ulang tidak menggandakan data.
     final activeId = (await _profiles.getActive())?.id;
     final seen = <String>{};
     for (final id in knownIds) {
@@ -188,7 +186,7 @@ class DataTransferService {
       added++;
     }
 
-    // 3. Log TTD: digabung, catatan di perangkat ini menang.
+    // Log TTD: digabung; kalau tanggalnya sama, catatan di perangkat ini yang dipakai.
     var ttdDays = 0;
     final ttdMap = j['ttdLogs'] as Map<String, dynamic>? ?? const {};
     for (final entry in ttdMap.entries) {
@@ -207,7 +205,6 @@ class DataTransferService {
     );
   }
 
-  // ---------- PDF RINGKASAN ----------
 
   /// PDF ringkasan seluruh profil: identitas + tabel riwayat + jumlah TTD.
   Future<Uint8List> buildSummaryPdf() async {

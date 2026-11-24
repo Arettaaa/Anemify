@@ -3,9 +3,7 @@ import 'models/food_model.dart';
 import 'models/myth_fact_model.dart';
 
 class EducationData {
-  // ==========================================
-  // TAB 1: SEPUTAR ANEMIA
-  // ==========================================
+  // Seputar anemia
   static const List<ArticleModel> seputarAnemiaArticles = [
     ArticleModel(
       id: 'seputar_01',
@@ -131,9 +129,7 @@ class EducationData {
     ),
   ];
 
-  // ==========================================
-  // TAB 2: GEJALA
-  // ==========================================
+  // Gejala
   static const List<ArticleModel> gejalaArticles = [
     ArticleModel(
       id: 'gejala_01',
@@ -193,9 +189,7 @@ class EducationData {
     ),
   ];
 
-  // ==========================================
-  // TAB 3: KATALOG MAKANAN (REVISED)
-  // ==========================================
+  // Katalog makanan
   static const List<FoodModel> foodCatalog = [
     FoodModel(
       id: 'food_01',
@@ -286,9 +280,7 @@ class EducationData {
     ),
   ];
 
-  // ==========================================
-  // TAB 4: TENTANG TTD (TABLET TAMBAH DARAH)
-  // ==========================================
+  // Tentang TTD (tablet tambah darah)
   static const List<ArticleModel> ttdArticles = [
     ArticleModel(
       id: 'ttd_01',
@@ -353,9 +345,7 @@ class EducationData {
     ),
   ];
 
-  // ==========================================
-  // TAB 5: MITOS VS FAKTA
-  // ==========================================
+  // Mitos vs fakta
   static final List<MythFactModel> mythFacts = [
     const MythFactModel(
       id: '1',
@@ -403,9 +393,7 @@ class EducationData {
     ),
   ];
 
-  // ==========================================
-  // SEKSI CARA KERJA & AKURASI (FOOTER CARD)
-  // ==========================================
+  // Kartu "cara kerja & akurasi" di bagian bawah
   static const String caraKerjaTitle = 'Cara Kerja & Akurasi';
   static const String caraKerjaSubtitle =
       'Teknologi yang transparan, untuk keputusan yang lebih bijak.';

@@ -28,7 +28,7 @@ class _EducationTabBarState extends State<EducationTabBar> {
     super.initState();
     _tabKeys = List.generate(widget.tabs.length, (_) => GlobalKey());
 
-    // Auto-center tab aktif saat pertama kali halaman dimuat
+    // Geser tab yang aktif ke tengah saat halaman pertama kali dibuka
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _scrollToSelectedTab(widget.selectedIndex);
     });
@@ -42,16 +42,16 @@ class _EducationTabBarState extends State<EducationTabBar> {
     }
   }
 
-  /// Fungsi untuk menggeser tab yang dipilih ke tengah layar (center)
+  /// Geser tab yang dipilih ke tengah layar.
   void _scrollToSelectedTab(int index) {
     if (index >= 0 && index < _tabKeys.length) {
       final keyContext = _tabKeys[index].currentContext;
       if (keyContext != null) {
         Scrollable.ensureVisible(
           keyContext,
-          alignment: 0.5, // 0.5 memastikan posisi item berada di tengah layar
+          alignment: 0.5, // 0.5 = tepat di tengah
           duration: const Duration(milliseconds: 350),
-          curve: Curves.easeInOutCubic, // Animasi pergeseran yang sangat halus
+          curve: Curves.easeInOutCubic,
         );
       }
     }
@@ -68,7 +68,7 @@ class _EducationTabBarState extends State<EducationTabBar> {
     return SingleChildScrollView(
       controller: _scrollController,
       scrollDirection: Axis.horizontal,
-      physics: const BouncingScrollPhysics(), // Scroll terasa alami & smooth
+      physics: const BouncingScrollPhysics(),
       padding: const EdgeInsets.symmetric(horizontal: 24),
       child: Row(
         children: List.generate(widget.tabs.length, (index) {

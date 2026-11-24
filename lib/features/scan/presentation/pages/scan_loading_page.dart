@@ -62,7 +62,6 @@ class _ScanLoadingPageState extends State<ScanLoadingPage>
   }
 
   /// Tunggu model siap dulu (kalau belum), baru analisis.
-    /// Tunggu model siap dulu (kalau belum), baru analisis.
   Future<void> _start() async {
     final bloc = context.read<ScanBloc>();
     if (!bloc.state.modelReady) {
@@ -103,10 +102,10 @@ class _ScanLoadingPageState extends State<ScanLoadingPage>
       listener: (context, s) {
         if (s.status == ScanStatus.success && s.result != null) {
           sl<SaveScanToHistory>()(s.result!)
-              .then((_) => notifyHistoryChanged()); // kontrak bagian 10
+              .then((_) => notifyHistoryChanged()); // lihat kontrak bagian 10
           final sisa = _minShow - DateTime.now().difference(_shownAt);
           Future.delayed(sisa.isNegative ? Duration.zero : sisa, () {
-            if (!mounted) return;
+          if (!context.mounted) return;
             pushScanPage(context, ScanResultPage(result: s.result!),
                 replace: true);
           });

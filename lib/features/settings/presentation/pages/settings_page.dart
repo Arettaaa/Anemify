@@ -64,7 +64,6 @@ class _SettingsPageState extends State<SettingsPage> {
     return 'Umum';
   }
 
-  // ---------- Helper Alert Toast In-App ----------
 
   void _showAppAlert({
     required String title,
@@ -120,7 +119,6 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
-  // ---------- Aksi Navigasi ----------
 
   void _openOnboarding() {
     Navigator.of(context, rootNavigator: true).push(
@@ -138,7 +136,6 @@ class _SettingsPageState extends State<SettingsPage> {
     ).push(MaterialPageRoute(builder: (_) => const TtdReminderPage()));
   }
 
-  // ---------- 1. Modal Tentang Privasi Data ----------
 
   void _showPrivacyDialog() {
     showDialog(
@@ -236,12 +233,11 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
-  // ---------- 2. Modal Ekspor Data (PDF vs JSON - Tidak Terpotong) ----------
 
   void _showExportOptionsModal() {
     showModalBottomSheet(
       context: context,
-      useSafeArea: true, // Mencegah terpotong tombol navigasi HP
+      useSafeArea: true, // supaya tidak tertutup tombol navigasi HP
       isScrollControlled: true,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
@@ -284,7 +280,7 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
               const SizedBox(height: 20),
 
-              // Opsi 1: Laporan Ringkasan PDF
+              // Opsi PDF ringkasan
               _buildExportOptionCard(
                 icon: LucideIcons.fileText,
                 title: 'Laporan Ringkasan (PDF)',
@@ -297,7 +293,7 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
               const SizedBox(height: 12),
 
-              // Opsi 2: File Cadangan JSON
+              // Opsi cadangan JSON
               _buildExportOptionCard(
                 icon: LucideIcons.fileCode,
                 title: 'File Cadangan (.json)',
@@ -385,9 +381,9 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
-  /// Ekspor sungguhan: tulis berkas lalu buka share sheet (pengguna memilih
-  /// "simpan ke perangkat", kirim WA, dsb). Tidak ada klaim "tersimpan"
-  /// sebelum berkasnya benar-benar ada.
+  /// Tulis berkasnya dulu, lalu buka share sheet (pengguna memilih
+  /// "simpan ke perangkat", kirim WA, dsb). Teks "tersimpan" baru muncul
+  /// setelah berkasnya benar-benar ada.
   Future<void> _processExport({required bool isPdf}) async {
     final svc = sl<DataTransferService>();
     try {
@@ -430,8 +426,8 @@ class _SettingsPageState extends State<SettingsPage> {
     }
   }
 
-  /// Impor cadangan .json: pilih berkas, pulihkan profil + riwayat + log TTD
-  /// (dengan dedup, jadi impor dua kali tidak menggandakan data).
+  /// Impor cadangan .json: pilih berkas, lalu pulihkan profil, riwayat, dan log TTD
+  /// (data yang sudah ada dilewati, jadi impor dua kali tidak menggandakan data).
   Future<void> _processImport() async {
     const group = XTypeGroup(
       label: 'Cadangan Anemify',
@@ -470,7 +466,6 @@ class _SettingsPageState extends State<SettingsPage> {
     }
   }
 
-  // ---------- 3. Modal Hapus Semua Data Lokal ----------
 
   void _showDeleteDataDialog() {
     showDialog(
@@ -541,7 +536,7 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
               const SizedBox(height: 24),
 
-              // Tombol Ekspor Terlebih Dahulu
+              // Tombol ekspor dulu
               SizedBox(
                 width: double.infinity,
                 height: 48,
@@ -573,7 +568,7 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
               const SizedBox(height: 12),
 
-              // Tombol Ya, Hapus Semua Data
+              // Tombol hapus semua data
               SizedBox(
                 width: double.infinity,
                 height: 48,
@@ -606,7 +601,7 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
-  /// Reset Seluruh Data & Kembali ke Onboarding Awal (User Baru)
+  /// Hapus semua data lalu kembali ke onboarding, seperti pengguna baru.
   Future<void> _clearAllLocalData() async {
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -631,7 +626,6 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
-  // ---------- UI Utama ----------
 
   @override
   Widget build(BuildContext context) {

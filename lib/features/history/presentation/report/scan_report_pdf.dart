@@ -171,7 +171,7 @@ Future<Uint8List> buildScanReport(HistoryEntry e, Profile? p) async {
       build: (_) => pw.Column(
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
-          // ===== Kop laporan =====
+          // Kop laporan
           pw.Row(
             crossAxisAlignment: pw.CrossAxisAlignment.center,
             children: [
@@ -208,7 +208,7 @@ Future<Uint8List> buildScanReport(HistoryEntry e, Profile? p) async {
           pw.Container(height: 1, color: _line),
           pw.SizedBox(height: 12),
 
-          // ===== Identitas =====
+          // Identitas
           pw.Container(
             decoration: pw.BoxDecoration(
               border: pw.Border.all(color: _line),
@@ -252,7 +252,7 @@ Future<Uint8List> buildScanReport(HistoryEntry e, Profile? p) async {
           ),
           pw.SizedBox(height: 14),
 
-          // ===== Hasil =====
+          // Hasil
           judulBagian('Hasil skrining'),
           pw.Table(
             border: pw.TableBorder.all(color: _line, width: 0.6),
@@ -315,7 +315,7 @@ Future<Uint8List> buildScanReport(HistoryEntry e, Profile? p) async {
           ),
           pw.SizedBox(height: 12),
 
-          // ===== Interpretasi =====
+          // Interpretasi
           judulBagian('Interpretasi kategori'),
           pw.Table(
             border: pw.TableBorder.all(color: _line, width: 0.6),
@@ -354,7 +354,7 @@ Future<Uint8List> buildScanReport(HistoryEntry e, Profile? p) async {
             style: st(8, color: _grey),
           ),
 
-          // ===== Catatan =====
+          // Catatan
           if (e.warnings.isNotEmpty) ...[
             pw.SizedBox(height: 12),
             judulBagian('Catatan hasil'),
@@ -371,7 +371,7 @@ Future<Uint8List> buildScanReport(HistoryEntry e, Profile? p) async {
               ),
           ],
 
-          // ===== Keterangan =====
+          // Keterangan
           pw.SizedBox(height: 12),
           judulBagian('Keterangan'),
           for (final (i, s) in const [
@@ -393,7 +393,7 @@ Future<Uint8List> buildScanReport(HistoryEntry e, Profile? p) async {
 
           pw.Spacer(),
 
-          // ===== Verifikasi (opsional) + tanda tangan =====
+          // Verifikasi (opsional) dan tanda tangan
           pw.Row(
             crossAxisAlignment: pw.CrossAxisAlignment.end,
             children: [

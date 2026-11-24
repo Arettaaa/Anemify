@@ -104,7 +104,7 @@ class RoiPreprocessor {
     return RoiTensor(data: out, roiFraction: roiCount / (size * size));
   }
 
-  // ---- Resize setara PIL Image.BILINEAR (filter segitiga, antialias saat mengecil) ----
+  // Resize yang setara dengan PIL Image.BILINEAR (filter segitiga, antialias saat mengecil).
 
   static List<({int start, Float64List weights})> _coeffs(int inSize, int outSize) {
     final scale = inSize / outSize;

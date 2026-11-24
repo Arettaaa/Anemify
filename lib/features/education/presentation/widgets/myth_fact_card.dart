@@ -28,7 +28,6 @@ class _MythFactCardState extends State<MythFactCard> {
       ),
       child: Column(
         children: [
-          // Header Mitos (Dapat Di-klik)
           InkWell(
             onTap: () {
               setState(() {
@@ -41,7 +40,6 @@ class _MythFactCardState extends State<MythFactCard> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  // Badge "MITOS [id]"
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 8,
@@ -63,7 +61,6 @@ class _MythFactCardState extends State<MythFactCard> {
                   ),
                   const SizedBox(width: 12),
 
-                  // Judul Mitos
                   Expanded(
                     child: Text(
                       widget.mythFact.myth,
@@ -77,7 +74,6 @@ class _MythFactCardState extends State<MythFactCard> {
                   ),
                   const SizedBox(width: 8),
 
-                  // Panah Rotasi Halus
                   AnimatedRotation(
                     turns: _isExpanded ? 0.5 : 0,
                     duration: const Duration(milliseconds: 250),
@@ -93,7 +89,7 @@ class _MythFactCardState extends State<MythFactCard> {
             ),
           ),
 
-          // Konten Fakta (Buka-Tutup Smooth Accordion)
+          // Isi fakta (buka-tutup)
           AnimatedCrossFade(
             firstChild: const SizedBox(width: double.infinity),
             secondChild: Container(

@@ -38,7 +38,7 @@ class ScanBloc extends Bloc<ScanEvent, ScanState> {
     }
   }
 
-  /// Foto baru dicek SEGERA: lolos -> disimpan; ditolak -> failure dengan
+  /// Foto baru langsung dicek: lolos -> disimpan; ditolak -> failure dengan
   /// [failedPhoto] terisi, foto lama (kalau ada) tetap dipertahankan.
   Future<void> _onPhoto(Uint8List bytes, ScanPhotoKind kind, Emitter<ScanState> emit) async {
     final isEye = kind == ScanPhotoKind.eye;

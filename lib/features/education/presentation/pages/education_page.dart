@@ -117,7 +117,6 @@ class _EducationPageState extends State<EducationPage> {
         bottom: true,
                child: CustomScrollView(
           slivers: [
-            // Header (ikut scroll)
             const SliverToBoxAdapter(
               child: Padding(
                 padding: EdgeInsets.fromLTRB(24, 16, 24, 13),
@@ -125,7 +124,6 @@ class _EducationPageState extends State<EducationPage> {
               ),
             ),
 
-            // Tab Bar (menempel di atas)
             PinnedHeader(
               height: 62,
               child: Align(
@@ -142,14 +140,12 @@ class _EducationPageState extends State<EducationPage> {
               ),
             ),
 
-            // Konten Utama
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(24, 13, 24, 0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Dynamic Hero Card
                     EducationHeroCard(
                       title: _selectedTabIndex == 4
                           ? 'Bukan katanya. Kenali faktanya.'
@@ -180,9 +176,7 @@ class _EducationPageState extends State<EducationPage> {
                           : LucideIcons.bookOpen,
                     ),
 
-                    // ==========================================
-                    // TAB 2: KATALOG MAKANAN
-                    // ==========================================
+                    // Katalog makanan
                     if (_selectedTabIndex == 2) ...[
                       const SizedBox(height: 20),
                       Container(
@@ -294,9 +288,7 @@ class _EducationPageState extends State<EducationPage> {
                       ),
                     ],
 
-                    // ==========================================
-                    // TAB 4: MITOS VS FAKTA (ACCORDION DROPDOWN)
-                    // ==========================================
+                    // Mitos vs fakta (accordion)
                     if (_selectedTabIndex == 4) ...[
                       const SizedBox(height: 24),
                       Text(
@@ -322,11 +314,9 @@ class _EducationPageState extends State<EducationPage> {
                       ),
                     ],
 
-                    // ==========================================
-                    // TAB ARTIKEL (Seputar, Gejala, TTD)
-                    // ==========================================
+                    // Artikel (seputar, gejala, TTD)
                     if (_selectedTabIndex != 2 && _selectedTabIndex != 4) ...[
-                      // Khusus Tab Gejala
+                      // Khusus tab Gejala
                       if (_selectedTabIndex == 1) ...[
                         const SizedBox(height: 20),
                         Wrap(
@@ -389,7 +379,7 @@ class _EducationPageState extends State<EducationPage> {
                         ),
                       ],
 
-                      // Khusus Tab Tentang TTD
+                      // Khusus tab Tentang TTD
                       if (_selectedTabIndex == 3) ...[
                         const SizedBox(height: 20),
                         const Row(
@@ -431,7 +421,6 @@ class _EducationPageState extends State<EducationPage> {
                       ),
                       const SizedBox(height: 16),
 
-                      // List Artikel
                       ...currentArticles.map((article) {
                         return ArticleListItem(
                           number: article.number,
@@ -442,7 +431,7 @@ class _EducationPageState extends State<EducationPage> {
                         );
                       }),
 
-                      // Tombol CTA Sesuaikan Pengingat TTD (Hanya di Tab TTD)
+                      // Tombol atur pengingat TTD, hanya di tab TTD
                       if (_selectedTabIndex == 3) ...[
                         const SizedBox(height: 16),
                         SizedBox(

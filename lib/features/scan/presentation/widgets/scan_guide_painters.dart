@@ -37,7 +37,7 @@ class CrescentPainter extends CustomPainter {
 }
 
 /// Siluet tangan (kanvas penuh [size], jari di atas). Dipakai HandPainter
-/// dan overlay kamera — satu bentuk untuk semua panduan.
+/// dan overlay kamera, jadi bentuknya sama di semua panduan.
 Path handSilhouettePath(Size size, {double widthFactor = 0.42, double heightFactor = 0.72}) {
   final w = size.width;
   final h = size.height;

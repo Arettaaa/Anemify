@@ -16,7 +16,6 @@ class HowItWorksPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Tombol Kembali
               GestureDetector(
                 onTap: () => Navigator.pop(context),
                 child: Container(
@@ -35,7 +34,6 @@ class HowItWorksPage extends StatelessWidget {
               ),
               const SizedBox(height: 20),
 
-              // Judul & Subjudul
               Text(
                 'Cara Kerja & Akurasi',
                 style: GoogleFonts.dmSans(
@@ -55,7 +53,6 @@ class HowItWorksPage extends StatelessWidget {
               ),
               const SizedBox(height: 24),
 
-              // Hero Card Gelap
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(20),
@@ -101,7 +98,6 @@ class HowItWorksPage extends StatelessWidget {
               ),
               const SizedBox(height: 20),
 
-              // List Poin 1 - 5
               _buildStepCard(
                 number: '1',
                 title: 'Ambil dua foto',
@@ -135,7 +131,6 @@ class HowItWorksPage extends StatelessWidget {
 
               const SizedBox(height: 12),
 
-              // Card Peringatan Merah Mudanya
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(

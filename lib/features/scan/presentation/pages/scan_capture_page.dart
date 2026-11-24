@@ -18,7 +18,7 @@ import 'guided_camera_page.dart';
 import 'scan_flow.dart';
 import 'scan_palm_page.dart';
 
-/// Langkah 1: foto konjungtiva. Foto dicek SEGERA setelah diambil; kalau
+/// Langkah 1: foto konjungtiva. Foto langsung dicek setelah diambil; kalau
 /// ditolak, alasannya tampil di halaman ini dan pengguna foto ulang sebelum
 /// lanjut ke telapak tangan.
 class ScanCapturePage extends StatefulWidget {
@@ -36,7 +36,7 @@ class _ScanCapturePageState extends State<ScanCapturePage> {
   List<String> _warnings = const [];
 
   Future<void> _capture() async {
-    // rootNavigator: kamera full screen di atas bottom nav
+    // pakai rootNavigator supaya kamera tampil full screen di atas bottom nav
     final bytes =
         await Navigator.of(context, rootNavigator: true).push<Uint8List>(
       MaterialPageRoute(builder: (_) => const GuidedCameraPage(isEye: true)),

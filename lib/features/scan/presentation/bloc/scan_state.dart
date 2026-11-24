@@ -34,7 +34,7 @@ class ScanState extends Equatable {
   final ScanStatus status;
   final bool modelReady;
 
-  /// Foto yang SUDAH lolos cek. Foto yang ditolak tidak pernah disimpan di sini.
+  /// Foto yang sudah lolos pengecekan. Foto yang ditolak tidak disimpan di sini.
   final Uint8List? palmPhoto;
   final Uint8List? eyePhoto;
   final ScanResult? result; // terisi saat status == success

@@ -3,9 +3,9 @@ import 'dart:math' as math;
 /// Kotak dalam piksel.
 typedef PixelRect = ({int left, int top, int width, int height});
 
-/// SATU-SATUNYA definisi bentuk panduan kamera.
-/// - UI memakainya untuk MENGGAMBAR overlay di atas preview kamera.
-/// - Logika memakainya untuk MEMOTONG foto.
+/// Satu-satunya definisi bentuk panduan kamera.
+/// - UI memakainya untuk menggambar overlay di atas preview kamera.
+/// - Logika memakainya untuk memotong foto.
 /// Syarat: preview ditampilkan utuh (tidak di-crop/zoom) dengan rasio yang sama dengan foto,
 /// sehingga koordinat relatif 0..1 di layar = koordinat relatif 0..1 di foto.
 class GuideGeometry {

@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../../domain/entities/guide_geometry.dart';
 
-/// Overlay panduan kamera, digambar LANGSUNG dari GuideGeometry
-/// (bentuk yang sama persis dengan area yang dipotong).
-/// Boleh diubah warnanya / diberi hiasan, JANGAN diubah geometrinya.
-/// Harus berukuran sama persis dengan preview kamera (pakai Stack di atas preview).
+/// Overlay panduan kamera, digambar langsung dari GuideGeometry
+/// (bentuknya sama persis dengan area yang dipotong).
+/// Warna boleh diubah atau diberi hiasan, tapi geometrinya jangan diubah.
+/// Ukurannya harus sama dengan preview kamera (taruh di Stack di atas preview).
 class GuideOverlay extends StatelessWidget {
   const GuideOverlay({super.key, required this.isEye});
 

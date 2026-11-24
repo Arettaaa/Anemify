@@ -149,7 +149,6 @@ class _HistoryPageState extends State<HistoryPage>
           child: CustomScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             slivers: [
-              // Header (ikut scroll)
               SliverPadding(
                 padding: EdgeInsets.fromLTRB(hPad, 16, hPad, 6),
                 sliver: SliverToBoxAdapter(
@@ -182,7 +181,6 @@ class _HistoryPageState extends State<HistoryPage>
                 ),
               ),
 
-              // Tab (menempel di atas)
               PinnedHeader(
                 height: 75,
                 child: Padding(
@@ -192,7 +190,6 @@ class _HistoryPageState extends State<HistoryPage>
                 ),
               ),
 
-              // Isi tab
               SliverPadding(
                 padding: EdgeInsets.fromLTRB(hPad, 14, hPad, 32),
                 sliver: SliverToBoxAdapter(
@@ -217,7 +214,7 @@ class _HistoryPageState extends State<HistoryPage>
       ),
     );
   }
-  /// Dua tab tetap hidup (state tidak hilang), yang aktif di-fade masuk.
+  /// Kedua tab tetap hidup supaya state-nya tidak hilang; tab yang aktif muncul dengan fade.
   Widget _pane(int i, Widget child) {
     final active = _tab == i;
     return Offstage(
@@ -269,7 +266,6 @@ class _HistoryPageState extends State<HistoryPage>
     );
   }
 
-  // ---------- Tabs ----------
   Widget _tabs() {
     Widget item(int i, IconData icon, String label) {
       final active = _tab == i;
@@ -345,7 +341,6 @@ class _HistoryPageState extends State<HistoryPage>
     );
   }
 
-  // ---------- Hasil scan ----------
   List<Widget> _scanSection() {
     if (_loading) {
       return const [

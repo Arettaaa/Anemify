@@ -59,7 +59,6 @@ class FoodDetailSheet extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Header Title & Close
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -92,7 +91,6 @@ class FoodDetailSheet extends StatelessWidget {
                     ),
                     const SizedBox(height: 16),
 
-                    // Gambar Makanan
                     ClipRRect(
                       borderRadius: BorderRadius.circular(16),
                       child: Image.asset(
@@ -104,7 +102,6 @@ class FoodDetailSheet extends StatelessWidget {
                     ),
                     const SizedBox(height: 16),
 
-                    // Chip Kategori
                     Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 12,
@@ -144,7 +141,6 @@ class FoodDetailSheet extends StatelessWidget {
                     ),
                     const SizedBox(height: 20),
 
-                    // Box Kandungan Gizi
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
@@ -240,7 +236,6 @@ class FoodDetailSheet extends StatelessWidget {
                     ),
                     const SizedBox(height: 20),
 
-                    // Tips untuk piringmu
                     Text(
                       'Tips untuk piringmu',
                       style: GoogleFonts.dmSans(

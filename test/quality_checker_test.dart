@@ -5,7 +5,6 @@ import 'package:anemify/features/scan/data/models/quality_config.dart';
 import 'package:anemify/features/scan/data/preprocessing/quality_checker.dart';
 import 'package:anemify/features/scan/data/preprocessing/roi_preprocessor.dart';
 import 'package:anemify/features/scan/domain/entities/scan_failure.dart';
-import 'package:anemify/features/scan/domain/entities/scan_result.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Uint8List _synthetic(int w, int h) {

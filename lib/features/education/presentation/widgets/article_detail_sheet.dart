@@ -25,7 +25,6 @@ class ArticleDetailSheet extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // Drag Handle (Garis -- di tengah atas)
             const SizedBox(height: 12),
             Center(
               child: Container(
@@ -39,14 +38,12 @@ class ArticleDetailSheet extends StatelessWidget {
             ),
             const SizedBox(height: 8),
 
-            // Isi Pop-up yang bisa di-scroll
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Top Row: Title & Close Button
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -80,7 +77,6 @@ class ArticleDetailSheet extends StatelessWidget {
                     ),
                     const SizedBox(height: 14),
 
-                    // Tag Chip Category & Read Time
                     Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 12,
@@ -101,7 +97,6 @@ class ArticleDetailSheet extends StatelessWidget {
                     ),
                     const SizedBox(height: 18),
 
-                    // Subtitle Overview
                     Text(
                       article.subtitle,
                       style: GoogleFonts.dmSans(
@@ -112,7 +107,6 @@ class ArticleDetailSheet extends StatelessWidget {
                     ),
                     const SizedBox(height: 24),
 
-                    // Dynamic Article Sections
                     ...article.sections.map(
                       (section) => Padding(
                         padding: const EdgeInsets.only(bottom: 20.0),
@@ -143,12 +137,11 @@ class ArticleDetailSheet extends StatelessWidget {
 
                     const SizedBox(height: 8),
 
-                    // Reference Card (link bisa diklik)
+                    // Kartu referensi (link bisa diklik)
                     _ReferenceCard(article: article),
 
                     const SizedBox(height: 24),
 
-                    // Disclaimer
                     Center(
                       child: Text(
                         'Konten edukasi umum. Konsultasikan kondisi pribadi dengan tenaga kesehatan.',

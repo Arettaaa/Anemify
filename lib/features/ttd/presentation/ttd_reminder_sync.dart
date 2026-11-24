@@ -5,10 +5,10 @@ import '../domain/usecases/ttd_usecases.dart';
 
 Future<void> _queue = Future.value();
 
-/// Jadwalkan ulang pengingat TTD semua profil.
-/// Hari yang sudah dicentang "sudah diminum" tidak diberi notifikasi.
-/// Dipanggil saat aplikasi dibuka dan setiap data TTD / profil berubah.
-/// Antre (tidak jalan bersamaan) supaya jadwal tidak saling tumpang tindih.
+/// Jadwalkan ulang pengingat TTD untuk semua profil.
+/// Hari yang sudah dicentang "sudah diminum" dilewati.
+/// Dipanggil saat aplikasi dibuka dan setiap kali data TTD atau profil berubah.
+/// Dijalankan satu per satu (antre) supaya jadwalnya tidak saling tumpang tindih.
 Future<void> syncTtdReminders() {
   _queue = _queue.then((_) => _sync()).catchError((_) {});
   return _queue;
